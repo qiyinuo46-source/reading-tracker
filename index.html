@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>读书足迹 - 记录你的阅读之旅</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode: '72f6e881f11ea009dde4329887e06c62'
+        };
+    </script>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=1bc5fcecbfb25c06b8e81c42e74ef8e0&plugin=AMap.DistrictSearch"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- ====== 简介页 ====== -->
+        <div id="intro-section" class="section intro-section">
+            <div class="intro-hero">
+                <div class="intro-hero-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h1>用阅读丈量世界</h1>
+                <p class="subtitle">出发前，先读懂一个国家的灵魂</p>
+                <div class="intro-hero-actions">
+                    <button class="btn-intro-primary" onclick="document.getElementById('intro-section').classList.add('hidden'); document.getElementById('auth-section').classList.remove('hidden');">
+                        <i class="fas fa-play"></i> 开始使用
+                    </button>
+                    <button class="intro-scroll-hint" onclick="document.querySelector('.intro-features').scrollIntoView({behavior:'smooth'})">
+                        <span>了解更多</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="intro-features">
+                <div class="intro-features-inner">
+                    <h2>三个核心功能</h2>
+                    <p>为你的每一次阅读赋予地理坐标</p>
+                    <div class="feature-cards">
+                        <div class="feature-card reveal">
+                            <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+                            <h3>发现</h3>
+                            <p>旅行前，按国家与地区浏览经典文学作品，提前做好文化功课</p>
+                        </div>
+                        <div class="feature-card reveal">
+                            <div class="feature-icon"><i class="fas fa-bookmark"></i></div>
+                            <h3>记录</h3>
+                            <p>读过的好书，标记国家与城市，留下评分与感想</p>
+                        </div>
+                        <div class="feature-card reveal">
+                            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <h3>回顾</h3>
+                            <p>在世界地图上查看你读过的地方，让阅读有迹可循</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-steps">
+                <div class="intro-steps-inner">
+                    <h2>三步开始你的旅程</h2>
+                    <p>简单几步，让阅读与地理相遇</p>
+                    <div class="steps-list">
+                        <div class="step-item reveal">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>选择国家或地区</h4>
+                                <p>浏览推荐库，按国家与省份筛选，发现当地最具代表性的文学作品</p>
+                            </div>
+                        </div>
+                        <div class="step-item reveal">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>发现当地代表作</h4>
+                                <p>每个地点关联了经典书籍，点击即可查看详细介绍</p>
+                            </div>
+                        </div>
+                        <div class="step-item reveal">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>添加读书记录，在地图上点亮</h4>
+                                <p>读完一本书，记录你的评分与感悟，在世界地图上留下阅读足迹</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="intro-cta">
+                        <button class="btn-intro-primary" onclick="document.getElementById('intro-section').classList.add('hidden'); document.getElementById('auth-section').classList.remove('hidden');">
+                            <i class="fas fa-user-plus"></i> 注册账号
+                        </button>
+                        <button class="btn-intro-secondary" onclick="document.getElementById('intro-section').classList.add('hidden'); document.getElementById('auth-section').classList.remove('hidden');">
+                            已有账号？登录
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="auth-section" class="section hidden">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <i class="fas fa-book-open"></i>
+                    <h1>读书足迹</h1>
+                    <p>记录你的阅读之旅</p>
+                </div>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">登录</button>
+                    <button class="auth-tab" data-tab="register">注册</button>
+                </div>
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">
+                            <i class="fas fa-user"></i> 用户名
+                        </label>
+                        <input type="text" id="login-username" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i> 密码
+                        </label>
+                        <input type="password" id="login-password" placeholder="请输入密码" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                </form>
+                <form id="register-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-username">
+                            <i class="fas fa-user"></i> 用户名
+                        </label>
+                        <input type="text" id="register-username" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">
+                            <i class="fas fa-lock"></i> 密码
+                        </label>
+                        <input type="password" id="register-password" placeholder="请输入密码" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">
+                            <i class="fas fa-lock"></i> 确认密码
+                        </label>
+                        <input type="password" id="register-confirm" placeholder="请再次输入密码" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> 注册
+                    </button>
+                </form>
+                <div id="auth-message" class="message hidden"></div>
+            </div>
+        </div>
+
+        <div id="main-section" class="section hidden">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-book-open"></i>
+                    <h2>读书足迹</h2>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="current-user">用户名</span>
+                    <button id="logout-btn" class="btn-icon" title="退出登录">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-page="library">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>推荐库</span>
+                    </li>
+                    <li class="nav-item" data-page="myrecords">
+                        <i class="fas fa-bookmark"></i>
+                        <span>我的记录</span>
+                    </li>
+                    <li class="nav-item" data-page="map">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>地图可视化</span>
+                    </li>
+                    <li class="nav-item" data-page="stats">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>统计面板</span>
+                    </li>
+                    <li class="nav-item" data-page="shelf">
+                        <i class="fas fa-layer-group"></i>
+                        <span>书架</span>
+                    </li>
+                    <li class="nav-item" data-page="report">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>年度报告</span>
+                    </li>
+                    <div class="nav-spacer"></div>
+                    <li class="nav-item about-nav" id="about-nav-item">
+                        <i class="fas fa-info-circle"></i>
+                        <span>使用说明</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <div id="page-library" class="page active">
+                    <div class="page-header">
+                        <h2><i class="fas fa-globe-americas"></i> 推荐库</h2>
+                        <p>按国家与地区浏览经典文学作品</p>
+                    </div>
+                    <div class="location-filter">
+                        <div class="filter-group">
+                            <label>选择国家：</label>
+                            <select id="country-select">
+                                <option value="">全部地区</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>省份 / 城市：</label>
+                            <select id="city-select" disabled>
+                                <option value="">请先选择国家</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="library-grid" class="book-grid"></div>
+                </div>
+
+                <div id="page-myrecords" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-bookmark"></i> 我的记录</h2>
+                        <p>管理你的读书记录</p>
+                        <button id="add-record-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> 添加记录
+                        </button>
+                    </div>
+                    <div class="records-list" id="records-list"></div>
+                </div>
+
+                <div id="page-map" class="page">
+                    <div class="map-page-layout">
+                        <div class="map-left">
+                            <div class="map-toggle">
+                                <button id="world-map-btn" class="map-toggle-btn active">世界地图</button>
+                                <button id="china-map-btn" class="map-toggle-btn">中国地图</button>
+                            </div>
+                            <div class="map-search">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="map-search-input" placeholder="搜索国家或省份（中/英文）..." autocomplete="off">
+                                <div id="map-search-results" class="map-search-results hidden"></div>
+                            </div>
+                            <div id="map" class="map-container"></div>
+                        </div>
+                        <div class="map-right">
+                            <div class="map-info-panel">
+                                <h4><i class="fas fa-book"></i> 推荐书籍</h4>
+                                <div id="map-info-books" class="map-info-books">
+                                    <p>将鼠标悬停在地图上的国家/省份上查看推荐书籍。</p>
+                                </div>
+                            </div>
+                            <div class="map-info-panel">
+                                <h4><i class="fas fa-bookmark"></i> 我读过的</h4>
+                                <div id="map-read-books" class="map-info-books">
+                                    <p>将鼠标悬停在已标记地点上查看你读过的书。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-stats" class="page">
+                    <div class="page-header">
+                        <h2><i class="fas fa-chart-bar"></i> 统计面板</h2>
+                        <p>了解你的阅读习惯</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-books">0</span>
+                                <span class="stat-label">总读书数</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-globe"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-locations">0</span>
+                                <span class="stat-label">足迹地点</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="this-month">0</span>
+                                <span class="stat-label">本月阅读</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-fire"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="this-year">0</span>
+                                <span class="stat-label">今年阅读</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="charts-container">
+                        <div class="chart-card chart-card-streak">
+                            <h3><i class="fas fa-fire"></i> Reading Streak · 阅读热力图</h3>
+                            <div class="streak-legend">
+                                <span>少</span>
+                                <div class="streak-legend-colors">
+                                    <span class="streak-l0"></span>
+                                    <span class="streak-l1"></span>
+                                    <span class="streak-l2"></span>
+                                    <span class="streak-l3"></span>
+                                    <span class="streak-l4"></span>
+                                </div>
+                                <span>多</span>
+                            </div>
+                            <div id="streak-heatmap" class="streak-heatmap"></div>
+                            <div class="streak-months"></div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <h3><i class="fas fa-map-pin"></i> 地点分布</h3>
+                                <div class="chart-toggle">
+                                    <button class="chart-toggle-btn active" data-scope="world">世界</button>
+                                    <button class="chart-toggle-btn" data-scope="china">中国</button>
+                                </div>
+                            </div>
+                            <canvas id="location-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3><i class="fas fa-clock"></i> 阅读时间线</h3>
+                            <canvas id="timeline-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-shelf" class="page">
+                    <div id="shelf-app" class="shelf-app"></div>
+                </div>
+
+                <div id="page-report" class="page">
+                    <div id="report-app" class="report-app"></div>
+                </div>
+            </main>
+        </div>
+
+        <div id="record-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title"><i class="fas fa-plus"></i> 添加记录</h3>
+                    <button class="modal-close" id="close-modal">&times;</button>
+                </div>
+                <form id="record-form">
+                    <input type="hidden" id="record-id">
+                    <div class="form-group">
+                        <label for="book-title">
+                            <i class="fas fa-book"></i> 书名
+                        </label>
+                        <input type="text" id="book-title" placeholder="请输入书名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-author">
+                            <i class="fas fa-user"></i> 作者
+                        </label>
+                        <input type="text" id="book-author" placeholder="请输入作者" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="record-country">
+                            <i class="fas fa-globe"></i> 国家/地区
+                        </label>
+                        <select id="record-country" required>
+                            <option value="">请选择国家</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="record-city">
+                            <i class="fas fa-map-marker-alt"></i> 省份 / 城市（选填）
+                        </label>
+                        <select id="record-city">
+                            <option value="">选择城市或保持国家级别</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="read-date">
+                            <i class="fas fa-calendar"></i> 阅读日期
+                        </label>
+                        <input type="date" id="read-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-rating">
+                            <i class="fas fa-star"></i> 评分
+                        </label>
+                        <select id="book-rating">
+                            <option value="">未评分</option>
+                            <option value="1">1 分</option>
+                            <option value="2">2 分</option>
+                            <option value="3">3 分</option>
+                            <option value="4">4 分</option>
+                            <option value="5">5 分</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-tags">
+                            <i class="fas fa-tags"></i> 标签
+                        </label>
+                        <input type="text" id="book-tags" placeholder="例：经典, 心理, 历史">
+                    </div>
+                    <div class="form-group">
+                        <label for="book-cover">
+                            <i class="fas fa-image"></i> 封面图片
+                        </label>
+                        <input type="file" id="book-cover" accept="image/*">
+                        <div id="cover-preview" class="cover-preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-review">
+                            <i class="fas fa-comment"></i> 评论
+                        </label>
+                        <textarea id="book-review" rows="4" placeholder="写下你的读书感想..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-record">取消</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> 保存
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="book-detail-modal" class="modal hidden">
+            <div class="modal-content book-detail">
+                <div class="modal-header">
+                    <h3 id="detail-title">书籍详情</h3>
+                    <button class="modal-close" id="close-detail">&times;</button>
+                </div>
+                <div class="book-detail-content" id="book-detail-content"></div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/geojson.js"></script>
+    <script src="components/AuthForm.js"></script>
+    <script src="components/BookCard.js"></script>
+    <script src="components/RecordItem.js"></script>
+    <script src="pages/Library.js"></script>
+    <script src="pages/MyRecords.js"></script>
+    <script src="pages/Map.js"></script>
+    <script src="pages/Stats.js"></script>
+    <script src="pages/Shelf.js"></script>
+    <script src="pages/Report.js"></script>
+    <script src="utils/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

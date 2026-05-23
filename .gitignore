@@ -1,0 +1,5 @@
+.DS_Store
+*.swp
+*.swo
+deepseek_javascript_*.js
+*_副本.*
